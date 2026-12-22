@@ -1,0 +1,17 @@
+font-family = JetBrainsMono Nerd Font
+font-size = 12
+
+cursor-color = 00d7ff
+cursor-opacity = 0.3
+
+theme = Adventure
+background-opacity = 0.95
+background-blur = 8
+minimum-contrast = 1.1
+
+keybind = ctrl+shift+v=ignore 
+keybind = performable:ctrl+v=paste_from_clipboard
+keybind = ctrl+shift+c=ignore
+keybind = performable:ctrl+c=copy_to_clipboard
+
+shell-integration-features = ssh-env,ssh-terminfo

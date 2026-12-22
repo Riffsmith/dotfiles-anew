@@ -1,0 +1,277 @@
+[
+  {
+    // MAIN BAR //
+    "layer": "top",
+    "position": "top",
+    "name": "main",
+    "height": 40,
+    "reload_style_on_change": true,
+
+    // "output": "eDP-1",
+
+    // "margin-top": 24,
+    "margin-left": 4,
+    "margin-right": 4,
+
+    "modules-left": [
+      "custom/power",
+      "group/traym",
+      // "custom/spacer5",
+      "hyprland/workspaces",
+      // "custom/spacer2",
+      // "custom/spacer6",
+      "hyprland/submap",
+      "hyprland/window",
+      "custom/spacer7",
+      "mpris",
+    ],
+
+    "modules-center": ["custom/cava"],
+
+    "modules-right": [
+      "custom/spacer1",
+      "network#info",
+      "custom/spacer2",
+      "pulseaudio#output",
+      "custom/spacer3",
+      "backlight",
+      "custom/battery",
+      "custom/spacer4",
+      "clock",
+    ],
+
+    "group/traym": {
+      "orientation": "horizontal",
+      "drawer": {},
+      "modules": ["custom/trayicon", "tray"],
+    },
+
+    "custom/power": {
+      "format": "⭘ ",
+      "tooltip": false,
+      "on-click": "wlogout -b 5",
+    },
+
+    "hyprland/window": {
+      "format": "{class}",
+      "max-length": 48,
+      "tooltip": false,
+      "icon": true,
+      "icon-size": 18,
+      "tooltip": true,
+      "rewrite": {
+        "(.*)Spotify(.*)": "Spotify",
+        "(.*)Ghostty(.*)": "Ghostty",
+        "": "Desktop",
+      },
+    },
+
+    "hyprland/workspaces": {
+      "disable-scroll-wraparound": true,
+      "smooth-scrolling-threshold": 4,
+      "enable-bar-scroll": true,
+      "format": "{icon}",
+      "show-special": true,
+      "special-visible-only": false,
+      "format-icons": {
+        "magic": "",
+        "10": "󰊴",
+        "lock": "",
+      },
+    },
+
+    "hyprland/submap": {
+      "always-on": true,
+      "default-submap": "",
+      "format": "{}",
+      "format-RESIZE": "{}lol",
+      "tooltip": false,
+    },
+
+    
+    "pulseaudio#output": {
+      "format": "{icon} {volume}%",
+      "format-bluetooth": "{icon} {volume}%",
+      "format-source-muted": "{volume}",
+      "format-icons": {
+        "headphone": "",
+        "hands-free": "",
+        "headset": "",
+        "phone": "",
+        "portable": "",
+        "car": "",
+        "default": ["", ""],
+      },
+      "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",
+      "on-click-right": "pwvucontrol",
+      "tooltip": true,
+      "scroll-step": 2,
+    },
+
+    "group/power": {
+      "orientation": "horizontal",
+      "drawer": {
+        "transition-duration": "500",
+        "transition-left-to-right": "true",
+        "children-class": "drawer-child",
+        //"click-to-reveal": "false"
+      },
+      "modules": ["custom/battery", "backlight"],
+    },
+
+    "backlight": {
+      "device": "intel_backlight",
+      "format": "{icon} {percent}%",
+      "format-icons": ["󱩎 ", "󱩑 ", "󱩓 ", "󱩕 ", "󰛨 "],
+      "scroll-step": 2,
+    },
+
+    "custom/battery": {
+      "interval": 4,
+      "return-type": "json",
+      "exec": "~/.config/hypr/themes/Mocha-Power/bat-pp.sh refresh",
+      "exec-on-event": true,
+      "format": "{text}%",
+      "on-click": "~/.config/hypr/themes/Mocha-Power/bat-pp.sh toggle",
+      "tooltip": "true",
+      "tooltip-format": "{alt}",
+    },
+
+    // Built-in mpris module. Safe again since Waybar 0.16.0:
+    // PR #5165 fixed the playerctl-callback SIGSEGV (#5124) and PR #4905
+    // disconnects GLib signals before object destruction. The old
+    // crash-immune workaround lived in "custom/media" (scripts/media.sh,
+    // still on disk unused) while running Waybar 0.15.0.
+    "mpris": {
+      "format": "{player_icon}{status_icon} {dynamic}",
+      "format-len": 20,
+      "interval": 1,
+      "dynamic-len": 20,
+      "player-icons": {
+        "firefox": " ",
+        "spotify": "ᯤ ",
+      },
+      "status-icons": {
+        "paused": "▶",
+        "playing": "⏸ ",
+        "stopped": "",
+      },
+    },
+
+    "network#info": {
+      "interval": 2,
+      "format": "󱘖  Offline",
+      "format-wifi": "{icon} {bandwidthDownBits}",
+      "format-ethernet": "󰈀 {bandwidthDownBits}",
+      "min-length": 11,
+      "tooltip": "{}",
+      "tooltip-format-wifi": "{ifname}\n{essid}\n{signalStrength}% \n{frequency} GHz\n󰇚 {bandwidthDownBits}\n󰕒 {bandwidthUpBits}",
+      "tooltip-format-ethernet": "{ifname}\n󰇚 {bandwidthDownBits} \n󰕒 {bandwidthUpBits}",
+      "on-click": "iwgtk",
+      "format-icons": ["󰤫", "󰤟", "󰤢", "󰤥", "󰤨"],
+      "states": {
+        "normal": 25,
+      },
+    },
+
+    "custom/cava": {
+      "exec": "~/.config/waybar/scripts/cava.sh",
+      "framerate": 30,
+      "autosens": 1,
+      "sensitivity": 100,
+      "bars": 14,
+      "lower_cutoff_freq": 50,
+      "higher_cutoff_freq": 10000,
+      "hide_on_silence": false,
+      // "format_silent": "quiet",
+      "method": "pulse",
+      "source": "auto",
+      "stereo": true,
+      "reverse": false,
+      "bar_delimiter": 0,
+      "monstercat": false,
+      "waves": false,
+      "noise_reduction": 0.77,
+      "input_delay": 2,
+    },
+
+    "bluetooth": {
+      "format": " 󰂯 ",
+      "format-disabled": " 󰂲 ",
+      "format-connected": " 󰂱 ",
+      "on-click": "blueman-manager",
+    },
+
+    "tray": {
+      "icon-size": 18,
+      "spacing": 8,
+    },
+
+    "custom/spacer": {
+      "format": " ",
+      "tooltip": false,
+    },
+
+    "custom/spacer1": {
+      "format": "",
+      "tooltip": false,
+    },
+
+    "custom/spacer2": {
+      "format": "",
+      "tooltip": false,
+    },
+
+    "custom/spacer3": {
+      "format": "",
+      "tooltip": false,
+    },
+
+    "custom/spacer4": {
+      "format": "",
+      "tooltip": false,
+    },
+
+    "custom/spacer5": {
+      "format": "",
+      "tooltip": false,
+    },
+
+    "custom/spacer6": {
+      "format": "",
+      "tooltip": false,
+    },
+
+    "custom/spacer7": {
+      "format": "█",
+      "tooltip": false,
+    },
+
+    "custom/trayicon": {
+      // "format": " ",
+      // "format": "Zäni",
+      "format": "󰣇 ",
+      // "format": " ",
+      //"format": "ᗧ ",
+      "tooltip": false,
+      //"on-click": " bash ~/.config/scripts/pacman.sh",
+      "on-scroll-up": "",
+      "on-scroll-down": "",
+    },
+
+    "clock": {
+      "format": "{:%a %d/%m/%Y ~ %H:%M}",
+      "tooltip-format": "<span size='15000'><tt>{calendar}</tt></span>",
+      "calendar": {
+        "mode": "month",
+        "format": {
+          "months": "<span color='#F5C2E7'><b>{}</b></span>",
+          "weekdays": "<span color='#89B4FA'><b>{}</b></span>",
+          "days": "<span color='#CDD6F4'><b>{}</b></span>",
+          "today": "<span color='#F9E2AF'><b>{}</b></span>",
+        },
+      },
+      "on-click": "swaync-client -t -sw",
+    },
+  },
+]
